@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Minesweeper, originally developed in C++ and recreated as a playable browser game.">
+  <title>Minesweeper | Faizan Muhammad</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#game" aria-label="Minesweeper project home">
+        <strong>Minesweeper</strong>
+        <span>OOP Coursework Project · 2026</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="active" href="#game">Game</a>
+        <a href="#about">About</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#repository">Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="game" class="game-layout" aria-labelledby="game-title">
+      <h1 id="game-title" class="sr-only">Play Minesweeper</h1>
+
+      <aside class="sidebar">
+        <section class="panel setup-panel" aria-labelledby="setup-title">
+          <h2 id="setup-title">Game Setup</h2>
+
+          <form id="setup-form" novalidate>
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty">
+              <option value="beginner">Beginner · 9×9 · 10 mines</option>
+              <option value="intermediate">Intermediate · 16×16 · 40 mines</option>
+              <option value="expert">Expert · 16×30 · 99 mines</option>
+              <option value="custom">Custom board</option>
+            </select>
+
+            <div id="custom-fields" class="custom-fields" hidden>
+              <label for="rows">Rows</label>
+              <input id="rows" type="number" min="5" max="20" value="9">
+
+              <label for="cols">Columns</label>
+              <input id="cols" type="number" min="5" max="30" value="9">
+
+              <label for="mine-count">Mines</label>
+              <input id="mine-count" type="number" min="1" value="10">
+            </div>
+
+            <p id="setup-error" class="setup-error" role="alert" hidden></p>
+            <button class="primary-button" type="submit">Start New Game</button>
+          </form>
+
+          <div class="mode-switch" aria-label="Cell action mode">
+            <button id="open-mode-button" class="mode-button active" type="button" aria-pressed="true">Open</button>
+            <button id="flag-mode-button" class="mode-button" type="button" aria-pressed="false">Flag</button>
+          </div>
+
+          <div class="action-grid" aria-label="Game actions">
+            <button id="save-button" type="button" disabled>Save</button>
+            <button id="load-button" type="button">Load</button>
+            <button id="reset-button" class="wide-button" type="button" disabled>Reset Board</button>
+          </div>
+
+          <p class="control-note">
+            Left-click follows the selected mode. Right-click toggles a flag directly.
+          </p>
+        </section>
+
+        <section class="panel info-panel" aria-labelledby="game-info-title">
+          <h2 id="game-info-title">Game Info</h2>
+          <dl class="game-meta">
+            <div><dt>Status</dt><dd id="status-text">Ready</dd></div>
+            <div><dt>Time</dt><dd id="timer-text">0 seconds</dd></div>
+            <div><dt>Mines</dt><dd id="mines-text">10</dd></div>
+            <div><dt>Flags</dt><dd id="flags-text">0 / 10</dd></div>
+            <div><dt>Opened</dt><dd id="opened-text">0</dd></div>
+          </dl>
+        </section>
+      </aside>
+
+      <div class="game-column">
+        <section class="panel board-panel" aria-labelledby="board-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Interactive browser recreation</p>
+              <h2 id="board-title">Minefield</h2>
+            </div>
+            <span id="mode-pill" class="turn-pill">Open mode</span>
+          </div>
+
+          <div class="status-strip">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p id="move-message" role="status" aria-live="polite">
+              Start a new game, then open safe cells and flag suspected mines.
+            </p>
+          </div>
+
+          <div class="board-stage">
+            <div class="board-scroll">
+              <div id="board" class="minesweeper-board empty-board" role="grid" aria-label="Minesweeper board">
+                <div class="empty-board-message">
+                  <span class="empty-board-icon" aria-hidden="true">M</span>
+                  <strong>Ready to explore</strong>
+                  <p>Select a difficulty and press <b>Start New Game</b>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="result-banner" class="result-banner" role="dialog" aria-modal="true"
+                 aria-labelledby="result-title" aria-describedby="result-copy" hidden>
+              <div id="result-mark" class="result-mark" aria-hidden="true">✓</div>
+              <p class="eyebrow">Game completed</p>
+              <h2 id="result-title">Minefield Cleared!</h2>
+              <p id="result-copy">Every safe cell has been opened.</p>
+              <button id="result-restart-button" class="primary-button result-button" type="button">
+                Play Again
+              </button>
+            </div>
+          </div>
+
+          <p class="move-help">
+            Numbers show how many mines touch that cell. Empty areas open automatically.
+          </p>
+        </section>
+
+        <section class="panel log-panel" aria-labelledby="log-title">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="eyebrow">Game activity</p>
+              <h2 id="log-title">Game Log</h2>
+            </div>
+            <button id="clear-log-button" class="text-button" type="button" disabled>Clear Log</button>
+          </div>
+          <ol id="game-log" class="game-log" aria-live="polite">
+            <li class="empty-log">Game activity will appear here.</li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <section id="about" class="content-section">
+      <p class="eyebrow">About this project</p>
+      <h2>Dynamic memory, linked queues, binary files, and browser interaction.</h2>
+      <div class="content-grid">
+        <p>
+          The original C++ coursework uses a dynamically allocated two-dimensional grid
+          of <code>Cell</code> structures. Empty-area expansion is handled by a linked
+          queue of pending cells rather than recursion.
+        </p>
+        <p>
+          The browser recreation preserves mine placement, neighbour counts, cascade
+          opening, flags, timing, win detection, and save/load behavior inside the same
+          coursework presentation system used by the other projects.
+        </p>
+      </div>
+    </section>
+
+    <section id="how-to-play" class="content-section">
+      <p class="eyebrow">How to play</p>
+      <h2>Open every safe cell without triggering a mine.</h2>
+      <ol class="rules-list">
+        <li>Select a difficulty or configure a custom grid and mine count.</li>
+        <li>Open a cell to reveal its value. The first opened cell is safe in the browser version.</li>
+        <li>A number shows how many mines exist in the eight neighbouring cells.</li>
+        <li>Empty cells automatically open their connected safe area.</li>
+        <li>Use Flag mode or right-click to mark suspected mines.</li>
+        <li>You win after every non-mine cell is open. Opening a mine ends the game.</li>
+        <li>Save and Load use local browser storage.</li>
+      </ol>
+    </section>
+
+    <section id="repository" class="content-section repository-section">
+      <div>
+        <p class="eyebrow">Repository</p>
+        <h2>Original C++ source and browser recreation in one project.</h2>
+        <p>
+          The repository preserves the submitted source, a conservatively corrected
+          version, the web implementation, and feature-parity documentation.
+        </p>
+      </div>
+      <a id="repository-button" class="repository-button" href="#" target="_blank"
+         rel="noopener noreferrer" hidden>
+        View GitHub Repository
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Minesweeper — OOP Coursework Project</strong>
+    <span>Browser version built with HTML, CSS, and JavaScript</span>
+    <span>Faizan Muhammad</span>
+  </footer>
+</body>
+</html>

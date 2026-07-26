@@ -1,0 +1,39 @@
+# Minesweeper Coursework Project
+
+A C++ Minesweeper coursework project preserved alongside a playable browser recreation.
+
+## Contents
+
+- `cpp/BSCS25040_PRG01.cpp` — conservatively corrected Windows-console version
+- `cpp/original/BSCS25040_PRG01_original.cpp` — untouched submitted source
+- `index.html`, `styles.css`, `app.js` — static browser recreation
+- `docs/fixes.md` — C++ corrections
+- `docs/feature-parity.md` — implementation comparison
+
+## Browser features
+
+- Beginner, intermediate, expert, and custom boards
+- First-open safety
+- Open and flag modes
+- Right-click flagging
+- Empty-area cascade opening
+- Live timer
+- Win/loss detection
+- Mine reveal after loss
+- Prominent result dialog
+- Save/load through browser storage
+- Responsive coursework UI
+
+## Run locally
+
+```powershell
+npx serve .
+```
+
+## Deploy
+
+Import the repository into Vercel and keep the Root Directory at the repository root.
+
+## Repository button
+
+After creating the public GitHub repository, set `REPOSITORY_URL` near the top of `app.js`.
