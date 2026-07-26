@@ -30,10 +30,3 @@ A C++ Minesweeper coursework project preserved alongside a playable browser recr
 npx serve .
 ```
 
-## Deploy
-
-Import the repository into Vercel and keep the Root Directory at the repository root.
-
-## Repository button
-
-After creating the public GitHub repository, set `REPOSITORY_URL` near the top of `app.js`.
