@@ -30,3 +30,12 @@ A C++ Minesweeper coursework project preserved alongside a playable browser recr
 npx serve .
 ```
 
+## Academic integrity note
+
+The original C++ file is preserved in the `cpp` folder. The web version is a separate interface recreation that translates the same rules and game state into browser-based interaction.
+
+## Author
+
+**Faizan Muhammad**
+
+
