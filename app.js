@@ -1,6 +1,6 @@
 "use strict";
 
-const REPOSITORY_URL = "https://github.com/FAIZANMUHAMMAD-311/oopx-2026-mine-sweeper-coursework";
+const REPOSITORY_URL = "https://github.com/thefaizanmuhammad/oopx-2026-mine-sweeper-coursework";
 const STORAGE_KEY = "faizan-minesweeper-save-v1";
 
 const PRESETS = {
